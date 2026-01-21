@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <label>Título</label>
+  <input formControlName="titulo" />
+
+  <div *ngIf="form.get('titulo')?.touched && form.get('titulo')?.invalid">
+    <small *ngIf="form.get('titulo')?.errors?.['required']">
+      Título requerido
+    </small>
+    <small *ngIf="form.get('titulo')?.errors?.['minlength']">
+      Mínimo 3 caracteres
+    </small>
+    <small *ngIf="form.get('titulo')?.errors?.['palabraProhibida']">
+      Palabra no permitida
+    </small>
+    <small *ngIf="form.get('titulo')?.errors?.['tituloOcupado']">
+      El título ya existe
+    </small>
+  </div>
+
+  <label>Descripción</label>
+  <textarea formControlName="descripcion"></textarea>
+
+  <label>
+    <input type="checkbox" formControlName="completada" />
+    Completada
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">
+    Guardar
+  </button>
+
+</form>

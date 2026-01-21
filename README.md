@@ -1,59 +1,57 @@
-# ProyectosFormulario
+# Proyectos Formulario
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+Aplicacion Angular (standalone) para gestionar tareas con un formulario reactivo y una lista de busqueda. Usa una API simulada con json-server.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- Listar y buscar tareas.
+- Crear tareas con formulario reactivo.
+- Validadores personalizados (sincronico y asincronico).
+- API simulada con `db.json`.
 
-```bash
-ng serve
-```
+## Rutas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- `/tareas`: listado + buscador.
+- `/tareanueva`: formulario para crear tareas.
 
-## Code scaffolding
+## Requisitos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js + npm.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalacion
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
+## Ejecutar
 
-To build the project run:
+Terminal 1 (API simulada):
 
 ```bash
-ng build
+npm run api
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Terminal 2 (Angular):
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Luego abrir `http://localhost:4200/`.
 
-For end-to-end (e2e) testing, run:
+## Scripts utiles
 
-```bash
-ng e2e
-```
+- `npm start`: ejecuta Angular en desarrollo.
+- `npm run api`: levanta json-server con `db.json` en el puerto 3000.
+- `npm test`: pruebas unitarias.
+- `npm run build`: build de produccion.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estructura relevante
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/app.routes.ts`: definicion de rutas.
+- `src/app/tarea-api.service.ts`: servicio HTTP.
+- `src/app/tarea-tdf/*`: vista de listado y busqueda.
+- `src/app/form-tarea/*`: formulario de creacion.
+- `src/app/validators/*`: validadores personalizados.
+- `db.json`: datos simulados para json-server.

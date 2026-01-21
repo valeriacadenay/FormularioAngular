@@ -1,0 +1,33 @@
+<section class="tareas">
+  <form class="search" (ngSubmit)="buscar()">
+    <label for="buscar">Buscar tareas</label>
+    <div class="search__controls">
+      <input
+        id="buscar"
+        name="buscar"
+        [(ngModel)]="termino"
+        placeholder="Escribe un titulo o palabra clave"
+      />
+      <button type="submit">Buscar</button>
+      <button type="button" class="ghost" (click)="limpiar()">
+        Ver todas
+      </button>
+    </div>
+  </form>
+
+  <div class="tareas__lista" *ngIf="tareas.length; else vacio">
+    <article class="tarea" *ngFor="let tarea of tareas">
+      <div>
+        <h3>{{ tarea.titulo }}</h3>
+        <p *ngIf="tarea.descripcion">{{ tarea.descripcion }}</p>
+      </div>
+      <span class="chip" [class.chip--done]="tarea.completada">
+        {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+      </span>
+    </article>
+  </div>
+
+  <ng-template #vacio>
+    <p class="empty">No hay tareas para mostrar.</p>
+  </ng-template>
+</section>

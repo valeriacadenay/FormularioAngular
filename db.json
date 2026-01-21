@@ -1,0 +1,36 @@
+{
+  "tareas": [
+    {
+      "id": "1",
+      "titulo": "Aprender Angular"
+    },
+    {
+      "id": "2",
+      "titulo": "Practicar formularios"
+    },
+    {
+      "id": "2b54",
+      "titulo": "comida",
+      "descripcion": "bruno",
+      "completada": false
+    },
+    {
+      "id": "cdcc",
+      "titulo": "comida"
+    },
+    {
+      "id": "ba05",
+      "titulo": "tituloOcupado"
+    },
+    {
+      "id": "0e9e",
+      "titulo": "spam"
+    },
+    {
+      "id": "b9ff",
+      "titulo": "hola",
+      "descripcion": "ss",
+      "completada": false
+    }
+  ]
+}
